@@ -72,7 +72,7 @@ class StatusesIndex < Chewy::Index
     field(:id, type: 'long')
     field(:account_id, type: 'long')
     field(:text, type: 'text', analyzer: 'verbatim', value: ->(status) { status.searchable_text }) { field(:stemmed, type: 'text', analyzer: 'content') }
-    field(:tags, type: 'text', analyzer: 'hashtag',  value: ->(status) { status.tags.map(&:display_name) })
+    field(:tags, type: 'text', analyzer: 'hashtag',  value: ->(status) { status.tags.indexable.map(&:display_name) })
     field(:searchable_by, type: 'long', value: ->(status) { status.searchable_by })
     field(:searchable_by_anyone, type: 'boolean', value: ->(status) { status.public_visibility? })
     field(:language, type: 'keyword')
